@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UBS - Unified Billing System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #eef4ff;
+            color: #18345b;
+            text-align: center;
+        }
+        .header {
+            background: #123b78;
+            color: white;
+            padding: 22px;
+        }
+        .main {
+            margin: 90px auto;
+            max-width: 650px;
+            padding: 35px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px #123b7818;
+        }
+        .btn {
+            display: inline-block;
+            margin: 10px;
+            padding: 13px 22px;
+            background: #1769d2;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+        .btn:hover { background: #0d4fa8; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>UBS</h1>
+        <p>Unified Billing System</p>
+    </div>
+
+    <div class="main">
+        <h1>Welcome to UBS</h1>
+        <p>Smart, Simple and Efficient Billing Management</p>
+        <p>Manage products, stock and customer bills in one place.</p>
+        <a class="btn" href="{{ url_for('dashboard') }}">Open Dashboard</a>
+    </div>
+</body>
+</html>

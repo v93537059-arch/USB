@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill Generated - UBS</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef4ff;
+            color: #18345b;
+            padding: 25px;
+        }
+
+        .receipt {
+            max-width: 500px;
+            margin: 35px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px #123b7812;
+        }
+
+        h1, .success {
+            text-align: center;
+            color: #1769d2;
+        }
+
+        .line {
+            border-bottom: 1px solid #dce5f1;
+            padding: 12px 0;
+        }
+
+        .total {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #1769d2;
+            color: white;
+            padding: 12px 17px;
+            margin: 12px 5px 0 0;
+            border: 0;
+            border-radius: 7px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        @media print {
+            .actions {
+                display: none;
+            }
+            body {
+                background: white;
+            }
+            .receipt {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="receipt">
+
+    <h1>UBS</h1>
+
+    <p class="success">Bill Generated Successfully!</p>
+
+    <div class="line">
+        <strong>Bill Number:</strong> {{ bill.bill_id }}
+    </div>
+
+    <div class="line">
+        <strong>Date:</strong> {{ bill.date }}
+    </div>
+
+    <div class="line">
+        <strong>Customer:</strong> {{ bill.customer_name }}
+    </div>
+
+    <div class="line">
+        <strong>Product:</strong> {{ bill.product_name }}
+    </div>
+
+    <div class="line">
+        <strong>Price:</strong> ₹{{ "%.2f"|format(bill.price) }}
+    </div>
+
+    <div class="line">
+        <strong>Quantity:</strong> {{ bill.quantity }} {{ bill.unit }}
+    </div>
+
+    <div class="line total">
+        <strong>Total:</strong> ₹{{ "%.2f"|format(bill.total) }}
+    </div>
+
+    <p class="success">Thank you for shopping!</p>
+
+    <div class="actions">
+        <button class="btn" onclick="window.print()">Print Bill</button>
+
+        <a class="btn" href="{{ url_for('create_bill') }}">New Bill</a>
+
+        <a class="btn" href="{{ url_for('dashboard') }}">Dashboard</a>
+    </div>
+
+</div>
+
+</body>
+</html>

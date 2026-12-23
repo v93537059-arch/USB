@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bill History - UBS</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef4ff;
+            padding: 25px;
+            color: #18345b;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #123b7812;
+        }
+
+        h1 {
+            color: #1646a0;
+        }
+
+        input {
+            padding: 12px;
+            width: 65%;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button, .btn {
+            padding: 12px 18px;
+            background: #1646a0;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #1646a0;
+            color: white;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+        }
+
+        @media(max-width: 650px) {
+            .container {
+                overflow-x: auto;
+            }
+
+            input {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Bill History</h1>
+    <p>Search your previous bills</p>
+
+    <form method="GET" action="{{ url_for('bill_history') }}">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by Bill ID or Customer Name"
+            value="{{ search }}"
+        >
+        <button type="submit">Search</button>
+        <a href="{{ url_for('bill_history') }}" class="btn">Reset</a>
+    </form>
+
+    <table>
+        <tr>
+            <th>Bill ID</th>
+            <th>Customer Name</th>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Date</th>
+        </tr>
+
+        {% for bill in bills %}
+        <tr>
+            <td>{{ bill.get('bill_id', 'N/A') }}</td>
+            <td>{{ bill.get('customer_name', 'N/A') }}</td>
+            <td>{{ bill.get('product_name', 'N/A') }}</td>
+            <td>{{ bill.get('quantity', 'N/A') }} {{ bill.get('unit', '') }}</td>
+            <td>₹{{ bill.get('total', 'N/A') }}</td>
+            <td>{{ bill.get('date', 'N/A') }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6" class="empty">
+                No matching bills found.
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <br>
+    <a href="{{ url_for('dashboard') }}" class="btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>
